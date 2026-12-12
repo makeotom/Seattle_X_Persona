@@ -5,7 +5,7 @@ An end-to-end data pipeline that collects real-time Seattle transit data from th
 and trains machine learning models that predict **how many seconds a bus will take to reach a stop**.
 
 The pipeline runs in **Apache Airflow**, validates data with **Pandera**, and stores its output in a
-**bronze / silver / gold** layout. The storage is local today and can be moved to S3 (LocalStack is used for local testing).
+**bronze / silver / gold** layout. The storage is local today and can be moved to S3 (the AWS Emulator is used for local testing).
 
 ![pipeline diagram](orchestration/diagram.png)
 
@@ -95,8 +95,7 @@ Seattle_X_Persona/
 │   ├── silver/             # check schedules and training features
 │   └── gold/               # training.csv (features + trip_time label)
 ├── ml/                     # modelling notebooks
-├── aws/                    # LocalStack docker-compose for local S3
-├── backup/                 # early experiments and the OBA API exploration notebook
+├── aws/                    # AWS Emulator docker-compose for local S3
 └── Architecture.sba        # architecture diagram source
 ```
 
