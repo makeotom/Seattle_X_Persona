@@ -1,0 +1,15 @@
+
+aws emulator -> s3
+stackport -> gui
+
+s3://seattle-x-persona
+----> raw
+----> bronze
+----> silver
+----> gold
+
+
+# install here
+pip install stackport
+curl -O https://raw.githubusercontent.com/DaviReisVieira/stackport/main/examples/docker-compose.aws-emulator.yml
+docker compose -f docker-compose.aws-emulator.yml up -d

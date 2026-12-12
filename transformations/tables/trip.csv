@@ -1,0 +1,47 @@
+route_id,trip_id,trip_headsign,average_distance_between_stops
+40_2LINE,0.0,Downtown Redmond,2452.855242229404
+40_2LINE,1.0,Judkins Park\nLynnwood City Center,2840.4474691020996
+40_100479,0.0,Federal Way Downtown\nCapitol Hill,4221.465049699666
+40_100479,1.0,SODO\nLynnwood City Center,2983.852900138535
+1_100264,0.0,U-District Station Eastlake,5605.158422115495
+1_100264,1.0,Downtown Seattle Fairview,9001.510056276147
+1_100229,0.0,Shoreline Greenwood,10108.499441090944
+1_100229,1.0,Downtown Seattle Greenwood,7449.55942981769
+40_100511,0.0,Redmond,1967.471885411634
+40_100511,1.0,U-District Station,2115.895798423285
+1_102766,0.0,Bellevue Transit Center Via SR-520,977.606686061097
+1_102766,1.0,University District Via SR-520,921.9956555801822
+1_100146,0.0,Totem Lake Transit Center Kirkland,668.9501966532634
+1_100146,1.0,University District Kirkland,697.3169245730136
+1_100228,0.0,University District Central District,1425.922199088814
+1_100228,1.0,Mount Baker Transit Center Central District,1219.5014386459363
+1_100223,0.0,University District Montlake,368.91057497334447
+1_100223,1.0,Capitol Hill University Of Washington Medical Center,3192.1295224719543
+1_102574,0.0,Northgate Station Fremont,3110.1482672637503
+1_102574,1.0,Downtown Seattle Ballard,3073.403383192146
+1_100346,0.0,Madrona Special,3574.226303256384
+1_100346,1.0,Haller Lake Special,11536.677894987417
+1_100224,0.0,Ballard Wallingford,401.21358110453394
+1_100224,1.0,University District\nUniversity Of Washington Medical Center Wallingford,396.72844936831535
+1_100259,0.0,Northgate Station Roosevelt Station,397.2970620777139
+1_100259,1.0,University District Roosevelt,413.53807995442315
+1_100271,0.0,Bitter Lake Pinehurst Station,1004.6519695523301
+1_100271,1.0,University District Pinehurst Station,466.26000330724906
+1_100252,0.0,Sand Point East Green Lake,2828.4918342526003
+1_100252,1.0,Downtown Seattle Fremont,3258.7559069307686
+1_100225,0.0,Loyal Heights Greenwood,878.3687728189743
+1_100225,1.0,University Of Washington Medical Center Roosevelt Station,548.5761938468469
+1_100193,0.0,Seattle Center Fremont,435.94206746124667
+1_100193,1.0,Seattle Childrens Hospital U-District Station,466.38793401539067
+1_100184,0.0,Central Magnolia Fremont,354.14243553396534
+1_100184,1.0,Seattle Childrens Hospital U-District Station,374.3924969741039
+1_100447,0.0,U-District Station Capitol Hill,6060.878449911729
+1_100447,1.0,Downtown Seattle Broadway,7031.817801033075
+1_102768,0.0,Shoreline South 148th St Station Lake City,519.5937200986223
+1_102768,1.0,University District Lake City,487.92143635407234
+1_100269,0.0,Northgate Station Sand Point,398.39660353327884
+1_100269,1.0,University District Lake City,405.1597562468699
+1_102732,0.0,Roosevelt Station Sand Point,344.13515383709927
+1_102732,1.0,University District Sand Point,328.052555598337
+1_100254,0.0,Shoreline South 148th St Station Lake City,399.8537498285257
+1_100254,1.0,University District Wedgwood,360.5140099641109

@@ -1,0 +1,6 @@
+backup/
+airflow_varibles.json
+.env
+.vscode/
+
+__pycache__/
