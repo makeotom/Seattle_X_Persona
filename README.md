@@ -5,7 +5,8 @@ An end-to-end data pipeline that collects real-time Seattle transit data from th
 and trains machine learning models that predict **how many seconds a bus will take to reach a stop**.
 
 The pipeline runs in **Apache Airflow**, validates data with **Pandera**, and stores its output in a
-**bronze / silver / gold** layout. The storage is local today and can be moved to S3 (the AWS Emulator is used for local testing).
+**bronze / silver / gold** layout. Every table is written as a Snappy-compressed Parquet file to S3
+(`s3://seattle-x-persona/{bronze,silver,gold}`); the AWS Emulator stands in for S3 during local testing.
 
 ![pipeline diagram](orchestration/diagram.png)
 
@@ -55,7 +56,7 @@ The project covers every route that serves stops within 2.5 km of the University
 [load_training_labels.py](transformations/load_training_labels.py)
 - Looks back over each stop's arrivals for the last N hours and finds the **actual** (predicted, then confirmed) departure time.
 - Label: `trip_time` = actual departure − observation time, in seconds.
-- New rows are added to `gold/training.csv` and duplicates are removed.
+- New rows are added to `gold/training.parquet` and duplicates are removed.
 
 ### 4. Modelling
 - [ml/exploring.ipynb](ml/exploring.ipynb): data checks, then Ridge, SVR, Random Forest and XGBoost,
@@ -90,10 +91,10 @@ Seattle_X_Persona/
 │   ├── airflow-setup.sh
 │   └── diagram.png
 ├── transformations/        # standalone versions of the pipeline scripts (write to ./tables, ./training)
-├── s3-storage/             # local stand-in for the S3 bucket
+├── s3-storage/             # older local CSV copies of the layers (the pipeline now writes Parquet to S3)
 │   ├── bronze/             # static schedule tables
 │   ├── silver/             # check schedules and training features
-│   └── gold/               # training.csv (features + trip_time label)
+│   └── gold/               # training data (features + trip_time label)
 ├── ml/                     # modelling notebooks
 ├── aws/                    # AWS Emulator docker-compose for local S3
 └── Architecture.sba        # architecture diagram source
@@ -141,11 +142,10 @@ airflow standalone
 Then import the Variables from [airflow_varibles.json](orchestration/airflow_varibles.json)
 (`oba_api_key`, `bronze_url`, `silver_url`, `gold_url`, `example_route`, `use_example_route`).
 You can do this in the UI (Admin → Variables) or with `airflow variables import airflow_varibles.json`.
-Update the `*_url` paths to match your machine first.
+The `*_url` values point at the `s3://seattle-x-persona` bucket, where each layer is stored as `.parquet` objects.
 
 
 ## Roadmap
-- Move the bronze/silver/gold layers from local CSV to S3.
 - Replace the daily feature task with polling at each system check time (possibly using Kafka streaming).
 - Collect off-peak and weekend data so `rush_hour_status` and `day_type` carry information.
 - Add Pandera schemas for the silver and gold layers.
